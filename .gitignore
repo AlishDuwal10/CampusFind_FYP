@@ -1,0 +1,12 @@
+﻿--show-toplevel@
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+db.sqlite3
+media/
+staticfiles/
+.env
+.vscode/
+Thumbs.db
+@
