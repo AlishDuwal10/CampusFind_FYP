@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Register - CampusFind</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+  <div class="topbar">
+    <a href="/" class="logo">CampusFind</a>
+    <div>
+      <a href="/accounts/login/">Login</a>
+      <a href="/accounts/register/">Register</a>
+    </div>
+  </div>
+
+  <div class="page small">
+    <h1>Register</h1>
+
+    {% if error %}
+      <p class="error">{{ error }}</p>
+    {% endif %}
+
+    <form method="post">
+      {% csrf_token %}
+
+      <label>Username</label>
+      <input type="text" name="username" required>
+
+      <label>Email</label>
+      <input type="email" name="email" required>
+
+      <label>Password</label>
+      <input type="password" name="password" required>
+
+      <label>Confirm password</label>
+      <input type="password" name="confirm" required>
+
+      <button type="submit">Register</button>
+    </form>
+
+    <p>Already registered? <a href="/accounts/login/">Login here</a></p>
+  </div>
+
+</body>
+</html>

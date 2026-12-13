@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>CampusFind</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+  <div class="topbar">
+    <a href="/" class="logo">CampusFind</a>
+    <div>
+      {% if user.is_authenticated %}
+        Hi, {{ user.username }}
+        <a href="/accounts/logout/">Logout</a>
+      {% else %}
+        <a href="/accounts/login/">Login</a>
+        <a href="/accounts/register/">Register</a>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="page">
+    <h1>Lost something on campus?</h1>
+    <p>Report, search and recover lost and found items in one place.</p>
+
+    <h2>Recently reported</h2>
+
+    {% for item in recent_items %}
+      <div class="box">
+        <b>{{ item.title }}</b> ({{ item.report_type }})<br>
+        {{ item.location }} - {{ item.date_happened }}
+      </div>
+    {% empty %}
+      <p>No items reported yet.</p>
+    {% endfor %}
+  </div>
+
+</body>
+</html>
