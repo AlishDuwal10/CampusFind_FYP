@@ -1,5 +1,7 @@
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.models import User
+from django.contrib.auth.password_validation import validate_password
+from django.core.exceptions import ValidationError
 from django.shortcuts import redirect, render
 
 
@@ -16,9 +18,14 @@ def register_view(request):
         elif User.objects.filter(username=username).exists():
             error = 'That username is already taken.'
         else:
-            user = User.objects.create_user(username=username, email=email, password=password)
-            login(request, user)
-            return redirect('home')
+            try:
+                validate_password(password, User(username=username, email=email))
+            except ValidationError as e:
+                error = ' '.join(e.messages)
+            else:
+                user = User.objects.create_user(username=username, email=email, password=password)
+                login(request, user)
+                return redirect('home')
 
     return render(request, 'register.html', {'error': error})
 
