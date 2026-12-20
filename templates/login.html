@@ -1,0 +1,56 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in | CampusFind</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+  <div class="auth">
+    <aside class="auth-side">
+      <a href="{% url 'home' %}" class="logo">CampusFind</a>
+      <div>
+        <h1>Good to see you again.</h1>
+        <ul>
+          <li>Check on your reports and claims</li>
+          <li>See new possible matches</li>
+          <li>Get your belongings back safely</li>
+        </ul>
+      </div>
+      <small>Final year project, Herald College Kathmandu</small>
+    </aside>
+
+    <main class="auth-main">
+      <div class="auth-box">
+        <h2>Log in</h2>
+        <p class="sub">Use the username you signed up with.</p>
+
+        {% if error %}
+          <p class="error" role="alert">{{ error }}</p>
+        {% endif %}
+
+        <form method="post">
+          {% csrf_token %}
+
+          <label for="username">Username</label>
+          <input type="text" id="username" name="username" value="{{ request.POST.username }}" autocomplete="username" required>
+
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" autocomplete="current-password" required>
+
+          <button type="submit" class="btn form-btn">Log in</button>
+        </form>
+
+        <p class="switch">New here? <a href="{% url 'register' %}">Create an account</a></p>
+      </div>
+    </main>
+  </div>
+
+</body>
+</html>

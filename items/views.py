@@ -1,3 +1,7 @@
 from django.shortcuts import render
+from .models import Item
 
-# Create your views here.
+
+def home(request):
+    recent_items = Item.objects.filter(status='open').order_by('-created_at')[:6]
+    return render(request, 'home.html', {'recent_items': recent_items})
