@@ -19,6 +19,7 @@
         <a href="#how" class="hide-sm">How it works</a>
         <a href="#recent" class="hide-sm">Recent reports</a>
         <a href="#faq" class="hide-sm">Questions</a>
+        {% if user.is_authenticated %}<a href="{% url 'report_item' %}">Report item</a>{% endif %}
         {% if user.is_authenticated %}
           <span class="hello">Hi, {{ user.username }}</span>
           <a href="{% url 'logout' %}">Log out</a>
@@ -42,7 +43,7 @@
               <h3>I lost something</h3>
               <p>Describe it and we'll look through everything that has been found.</p>
               {% if user.is_authenticated %}
-                <a href="#recent" class="btn">See recent reports</a>
+                <a href="{% url 'report_item' %}?type=lost" class="btn">Report a lost item</a>
               {% else %}
                 <a href="{% url 'register' %}" class="btn">Sign up to report it</a>
               {% endif %}
@@ -51,7 +52,7 @@
               <h3>I found something</h3>
               <p>Add it here so the owner can come and claim it.</p>
               {% if user.is_authenticated %}
-                <a href="#recent" class="btn btn-line">See recent reports</a>
+                <a href="{% url 'report_item' %}?type=found" class="btn btn-line">Report a found item</a>
               {% else %}
                 <a href="{% url 'register' %}" class="btn btn-line">Sign up to add it</a>
               {% endif %}
@@ -111,7 +112,7 @@
                 {% endif %}
                 <div class="body">
                   <span class="tag {{ item.report_type }}">{{ item.get_report_type_display }}</span>
-                  <h3>{{ item.title }}</h3>
+                  <h3><a href="{% url 'item_detail' item.pk %}">{{ item.title }}</a></h3>
                   <p class="meta">{{ item.location }}, {{ item.date_happened|date:"j M Y" }}</p>
                 </div>
               </article>
