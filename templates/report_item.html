@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+{% block title %}Report an item{% endblock %}
+
+{% block content %}
+<div class="form-page">
+  <h1>Report an item</h1>
+  <p class="intro">The more detail you add, the easier it is to match.</p>
+
+  {% if errors %}
+    <div class="error" role="alert">
+      <b>Please fix the following:</b>
+      <ul>
+        {% for e in errors %}<li>{{ e }}</li>{% endfor %}
+      </ul>
+    </div>
+  {% endif %}
+
+  <form method="post" enctype="multipart/form-data" class="form-card">
+    {% csrf_token %}
+
+    <div class="two-col">
+      <div>
+        <label for="report_type">What happened?</label>
+        <select id="report_type" name="report_type" required>
+          <option value="lost" {% if values.report_type == 'lost' %}selected{% endif %}>I lost something</option>
+          <option value="found" {% if values.report_type == 'found' %}selected{% endif %}>I found something</option>
+        </select>
+
+        <label for="title">Title</label>
+        <input type="text" id="title" name="title" value="{{ values.title }}" placeholder="For example: black Nike backpack" maxlength="100" required>
+
+        <label for="description">Description</label>
+        <textarea id="description" name="description" rows="5" placeholder="Brand, marks, stickers, what was inside" required>{{ values.description }}</textarea>
+
+        <label for="category">Category</label>
+        <select id="category" name="category">
+          <option value="">Not sure</option>
+          {% for c in categories %}
+            <option value="{{ c.id }}" {% if values.category == c.id|stringformat:"s" %}selected{% endif %}>{{ c.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div>
+        <label for="colour">Main colour</label>
+        <select id="colour" name="colour" required>
+          <option value="">Choose a colour</option>
+          {% for code, label in colours %}
+            <option value="{{ code }}" {% if values.colour == code %}selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+
+        <label for="campus_zone">Campus zone</label>
+        <select id="campus_zone" name="campus_zone" required>
+          <option value="">Choose a zone</option>
+          {% for code, label in zones %}
+            <option value="{{ code }}" {% if values.campus_zone == code %}selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+
+        <label for="location">Where exactly?</label>
+        <input type="text" id="location" name="location" value="{{ values.location }}" placeholder="For example: near the library entrance" maxlength="100" required>
+
+        <label for="date_happened">Date</label>
+        <input type="date" id="date_happened" name="date_happened" value="{{ values.date_happened }}" max="{{ today }}" required>
+
+        <p class="label">Photo (optional)</p>
+        <label class="dropzone">
+          <input type="file" id="image" name="image" class="sr-only" accept="image/jpeg,image/png,image/webp">
+          <img id="preview" alt="Preview of the chosen photo" hidden>
+          <span id="drop-text">Click to choose a photo</span>
+          <small>JPG, PNG or WebP, up to 5 MB</small>
+        </label>
+      </div>
+    </div>
+
+    <div class="private-box" id="private-box">
+      <label for="private_evidence">Private detail (found items only)</label>
+      <textarea id="private_evidence" name="private_evidence" rows="3" placeholder="Something only the owner would know, like a sticker inside the bag">{{ values.private_evidence }}</textarea>
+      <p class="hint">This is never shown on the site. Staff use it to check a claim.</p>
+    </div>
+
+    <button type="submit" class="btn form-btn">Save report</button>
+  </form>
+</div>
+
+<script>
+  var typeSelect = document.getElementById('report_type');
+  var privateBox = document.getElementById('private-box');
+  function syncPrivateBox() { privateBox.hidden = typeSelect.value !== 'found'; }
+  typeSelect.addEventListener('change', syncPrivateBox);
+  syncPrivateBox();
+
+  var fileInput = document.getElementById('image');
+  var preview = document.getElementById('preview');
+  var dropText = document.getElementById('drop-text');
+  fileInput.addEventListener('change', function () {
+    var file = fileInput.files[0];
+    if (!file) { preview.hidden = true; dropText.textContent = 'Click to choose a photo'; return; }
+    preview.src = URL.createObjectURL(file);
+    preview.hidden = false;
+    dropText.textContent = file.name;
+  });
+</script>
+{% endblock %}
