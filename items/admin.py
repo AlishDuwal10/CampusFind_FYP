@@ -9,6 +9,6 @@ class CategoryAdmin(admin.ModelAdmin):
 
 @admin.register(Item)
 class ItemAdmin(admin.ModelAdmin):
-    list_display = ('title', 'report_type', 'category', 'status', 'reported_by', 'created_at')
-    list_filter = ('report_type', 'status', 'category')
+    list_display = ('title', 'report_type', 'category', 'colour', 'campus_zone', 'status', 'reported_by', 'created_at')
+    list_filter = ('report_type', 'status', 'category', 'colour', 'campus_zone')
     search_fields = ('title', 'description', 'location')
